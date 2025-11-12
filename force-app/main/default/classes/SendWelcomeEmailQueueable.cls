@@ -2,7 +2,7 @@
  * @description       : 
  * @author            : Amar Puniya
  * @group             : 
- * @last modified on  : 11-11-2025
+ * @last modified on  : 11-12-2025
  * @last modified by  : Amar Puniya
  * Modifications Log
  * Ver   Date         Author        Modification
@@ -29,11 +29,13 @@ public with sharing class SendWelcomeEmailQueueable implements Queueable{
                 mail.setPlainTextBody('Hi ' + con.FirstName + ',\n\nWelcome to our company!');
                 emails.add(mail);
             }
+            System.debug('My class is changed');
         }
 
         try {
             if(!emails.isEmpty()) {
                 Messaging.sendEmail(emails);
+                System.debug('Updated my class');
             }
         } catch (Exception ex) {
             System.debug('Email sending failed: ' + ex.getMessage());
