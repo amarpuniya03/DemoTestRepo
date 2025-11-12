@@ -29,11 +29,13 @@ public with sharing class SendWelcomeEmailQueueable implements Queueable{
                 mail.setPlainTextBody('Hi ' + con.FirstName + ',\n\nWelcome to our company!');
                 emails.add(mail);
             }
+            System.debug('My class is changed');
         }
 
         try {
             if(!emails.isEmpty()) {
                 Messaging.sendEmail(emails);
+                System.debug('Updated my class');
             }
         } catch (Exception ex) {
             System.debug('Email sending failed: ' + ex.getMessage());
